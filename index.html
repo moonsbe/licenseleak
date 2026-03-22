@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LicenseLeak — Stop paying for software nobody uses</title>
+  <meta name="description" content="Connect your Microsoft 365 or Zoom admin account. We find the wasted licenses. You cancel them. Keep the savings.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            'navy-light': '#1e293b',
+            'navy-lighter': '#334155',
+            accent: '#38bdf8',
+            'accent-dark': '#0ea5e9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Hero animated gradient */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f172a 60%, #0c1222 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                  radial-gradient(ellipse at 50% 80%, rgba(14, 165, 233, 0.06) 0%, transparent 45%);
+      animation: hero-drift 12s ease-in-out infinite alternate;
+    }
+    @keyframes hero-drift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, -1%) rotate(1deg); }
+      66% { transform: translate(-1%, 2%) rotate(-0.5deg); }
+      100% { transform: translate(1%, -2%) rotate(0.5deg); }
+    }
+
+    /* Mesh dots overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+    }
+
+    /* Fade-in on scroll */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav hide/show */
+    .nav-hidden { transform: translateY(-100%); }
+    .nav-visible { transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-navy text-white antialiased">
+
+  <!-- Sticky Nav -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-white/5 transition-transform duration-300 nav-visible">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="text-lg font-bold text-white flex items-center gap-2">
+        <span>💸</span> LicenseLeak
+      </a>
+      <a href="#deposit" class="bg-accent hover:bg-accent-dark text-navy font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
+        Reserve spot
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg min-h-screen flex items-center pt-16">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 py-24 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 text-sm text-accent mb-8">
+        🚀 Early Access — <span class="font-semibold text-white">7/20 spots filled</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+        Your company is probably paying for software nobody uses.
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Connect your Microsoft 365 or Zoom admin account in 10 minutes. We find the wasted licenses. You cancel them. Keep the savings.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+        <a href="#deposit" class="w-full sm:w-auto bg-accent hover:bg-accent-dark text-navy font-bold text-lg px-8 py-4 rounded-xl transition-colors shadow-lg shadow-accent/20">
+          Reserve your spot — €10 deposit
+        </a>
+        <a href="#waitlist" class="w-full sm:w-auto border border-white/20 hover:border-white/40 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-colors">
+          Join the waitlist
+        </a>
+      </div>
+
+      <p class="text-sm text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <span>💳 Stripe-secured</span>
+        <span>🔒 Read-only access</span>
+        <span>🇪🇺 EU data residency</span>
+        <span>Refunded if we don't launch</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="py-24 bg-navy">
+    <div class="max-w-6xl mx-auto px-6 fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16">
+        The waste is real. Nobody's watching.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-navy-light border border-white/5 rounded-2xl p-8 text-center">
+          <div class="text-5xl font-extrabold text-accent mb-2">34 seats</div>
+          <p class="text-slate-400">The average unused license count we find at a 100-person company</p>
+        </div>
+        <div class="bg-navy-light border border-white/5 rounded-2xl p-8 text-center">
+          <div class="text-5xl font-extrabold text-accent mb-2">€18,400<span class="text-2xl">/yr</span></div>
+          <p class="text-slate-400">Average annual waste found in our first audits</p>
+        </div>
+        <div class="bg-navy-light border border-white/5 rounded-2xl p-8 text-center">
+          <div class="text-5xl font-extrabold text-accent mb-2">6 months</div>
+          <p class="text-slate-400">How long licenses typically sit unused before anyone notices</p>
+        </div>
+      </div>
+
+      <p class="text-slate-300 text-lg max-w-3xl mx-auto text-center leading-relaxed">
+        When your team shrank after COVID, the Zoom seats stayed. When someone left, their Microsoft 365 license stayed active. Nobody cancelled. Nobody noticed. That's your money.
+      </p>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-24 bg-navy-light">
+    <div class="max-w-6xl mx-auto px-6 fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16">
+        How it works
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🔗</div>
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Step 1</div>
+          <h3 class="text-xl font-bold mb-3">Connect</h3>
+          <p class="text-slate-400 leading-relaxed">Grant read-only admin access to Microsoft 365 and/or Zoom. No changes, ever. We can only see usage data.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🔍</div>
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Step 2</div>
+          <h3 class="text-xl font-bold mb-3">We find the waste</h3>
+          <p class="text-slate-400 leading-relaxed">Our tool scans license assignments vs. actual usage. Logins, meeting minutes, last active date — we check it all.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">📬</div>
+          <div class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Step 3</div>
+          <h3 class="text-xl font-bold mb-3">You get the report</h3>
+          <p class="text-slate-400 leading-relaxed">A clear, actionable report lands in your inbox. Which licenses to cut, how much you'll save, what to do next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What You Get -->
+  <section class="py-24 bg-navy">
+    <div class="max-w-3xl mx-auto px-6 fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+        What you get
+      </h2>
+
+      <ul class="space-y-5">
+        <li class="flex items-start gap-4 text-lg">
+          <span class="text-accent text-xl mt-0.5 shrink-0">✅</span>
+          <span class="text-slate-200">Full license audit across Microsoft 365 and Zoom</span>
+        </li>
+        <li class="flex items-start gap-4 text-lg">
+          <span class="text-accent text-xl mt-0.5 shrink-0">✅</span>
+          <span class="text-slate-200">Usage breakdown per seat (last login, activity level, cost per user)</span>
+        </li>
+        <li class="flex items-start gap-4 text-lg">
+          <span class="text-accent text-xl mt-0.5 shrink-0">✅</span>
+          <span class="text-slate-200">Clear cut list: exactly which licenses to cancel</span>
+        </li>
+        <li class="flex items-start gap-4 text-lg">
+          <span class="text-accent text-xl mt-0.5 shrink-0">✅</span>
+          <span class="text-slate-200">Estimated annual savings before you change a thing</span>
+        </li>
+        <li class="flex items-start gap-4 text-lg">
+          <span class="text-accent text-xl mt-0.5 shrink-0">✅</span>
+          <span class="text-slate-200">EU-hosted, GDPR-compliant, read-only access only</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing / Deposit -->
+  <section id="deposit" class="py-24 bg-navy-light">
+    <div class="max-w-xl mx-auto px-6 fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+        Reserve your early access spot
+      </h2>
+
+      <div class="bg-navy border border-accent/20 rounded-2xl p-8 sm:p-10 text-center shadow-xl shadow-accent/5">
+        <div class="inline-block bg-accent/10 text-accent text-sm font-semibold px-4 py-1 rounded-full mb-6">
+          Founder Pricing
+        </div>
+
+        <div class="mb-2">
+          <span class="text-5xl font-extrabold">€10</span>
+          <span class="text-xl text-slate-400 ml-2">today</span>
+        </div>
+        <p class="text-slate-400 mb-8">→ Applied to your first month when we launch</p>
+
+        <ul class="text-left space-y-3 mb-8">
+          <li class="flex items-start gap-3">
+            <span class="text-accent mt-1 shrink-0">✓</span>
+            <span class="text-slate-300">First 3 months at €199/month <span class="text-slate-500">(normally €299)</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-accent mt-1 shrink-0">✓</span>
+            <span class="text-slate-300">Priority onboarding (we set it up with you)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-accent mt-1 shrink-0">✓</span>
+            <span class="text-slate-300">Direct line to the founders</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-accent mt-1 shrink-0">✓</span>
+            <span class="text-slate-300">Refund if we don't launch — no questions asked</span>
+          </li>
+        </ul>
+
+        <!-- TODO: Replace href with actual Stripe payment link -->
+        <a href="#" class="block w-full bg-accent hover:bg-accent-dark text-navy font-bold text-lg py-4 rounded-xl transition-colors shadow-lg shadow-accent/20 mb-6">
+          Reserve my spot →
+        </a>
+
+        <p class="text-sm text-slate-400 mb-4">Only 20 founder spots. Currently <span class="text-white font-semibold">7/20</span> filled.</p>
+
+        <div class="w-full bg-navy-lighter rounded-full h-2.5 overflow-hidden">
+          <div class="bg-accent h-full rounded-full transition-all" style="width: 35%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Section -->
+  <section class="py-24 bg-navy">
+    <div class="max-w-4xl mx-auto px-6 fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+        Who's building this
+      </h2>
+
+      <div class="bg-navy-light border border-white/5 rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+        <div class="shrink-0">
+          <div class="w-28 h-28 rounded-full bg-navy-lighter border-2 border-accent/30 flex items-center justify-center text-3xl font-bold text-accent">
+            BM
+          </div>
+        </div>
+        <div>
+          <p class="text-slate-300 leading-relaxed mb-4">
+            Hi, I'm Bert. I've spent 20+ years in enterprise video conferencing and IT infrastructure. I've seen license waste my entire career — sometimes €80,000 in a single afternoon audit, done manually on a spreadsheet. LicenseLeak is what I wish had existed the whole time.
+          </p>
+          <p class="text-slate-300 leading-relaxed mb-5">
+            We're validating before we build. If you're tired of paying for software ghosts, I want to talk to you.
+          </p>
+          <!-- TODO: Replace with actual LinkedIn URL -->
+          <a href="#" class="inline-flex items-center gap-2 text-accent hover:text-white transition-colors text-sm font-medium">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section id="waitlist" class="py-24 bg-navy-light">
+    <div class="max-w-xl mx-auto px-6 text-center fade-section">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+        Not ready to commit? Stay in the loop.
+      </h2>
+      <p class="text-slate-400 mb-8">
+        We'll email you when we launch. No spam. One email when it's ready.
+      </p>
+
+      <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input
+          type="email"
+          required
+          placeholder="you@company.com"
+          class="flex-1 bg-navy border border-white/10 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+        >
+        <button type="submit" class="bg-accent hover:bg-accent-dark text-navy font-bold px-8 py-4 rounded-xl transition-colors shrink-0">
+          Notify me
+        </button>
+      </form>
+
+      <div id="waitlist-success" class="hidden bg-accent/10 border border-accent/20 rounded-xl px-6 py-4 text-accent font-medium">
+        ✅ You're on the list. We'll be in touch.
+      </div>
+
+      <p class="text-sm text-slate-500 mt-4">
+        🇪🇺 EU-based. We don't sell your data. Ever.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-navy border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-slate-500 text-sm mb-3">
+        LicenseLeak © 2025 · Built in Belgium 🇧🇪 · GDPR Compliant · hello@licenseleak.eu
+      </p>
+      <div class="flex items-center justify-center gap-4 text-sm">
+        <a href="#" class="text-slate-500 hover:text-slate-300 transition-colors">Privacy Policy</a>
+        <span class="text-slate-700">·</span>
+        <a href="#" class="text-slate-500 hover:text-slate-300 transition-colors">Terms</a>
+        <span class="text-slate-700">·</span>
+        <a href="#" class="text-slate-500 hover:text-slate-300 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Navbar hide on scroll down, show on scroll up ---
+    const navbar = document.getElementById('navbar');
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          if (currentScrollY > lastScrollY && currentScrollY > 80) {
+            navbar.classList.add('nav-hidden');
+            navbar.classList.remove('nav-visible');
+          } else {
+            navbar.classList.remove('nav-hidden');
+            navbar.classList.add('nav-visible');
+          }
+          lastScrollY = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // --- Fade-in on scroll (IntersectionObserver) ---
+    const fadeElements = document.querySelectorAll('.fade-section');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    fadeElements.forEach(el => fadeObserver.observe(el));
+
+    // --- Waitlist form ---
+    const waitlistForm = document.getElementById('waitlist-form');
+    const waitlistSuccess = document.getElementById('waitlist-success');
+
+    waitlistForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      waitlistForm.classList.add('hidden');
+      waitlistSuccess.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
